@@ -161,14 +161,14 @@ Les règles détaillées sont disponibles dans le module et dans [`documentation
 git clone https://github.com/Saurusius/six-crowns-kingmaker-card-game.git
 cd six-crowns-kingmaker-card-game
 git switch dev
-node --experimental-default-type=module --test tests/*.test.mjs
+node --test tests/*.test.mjs
 ```
 
 `dev` est la branche de développement ; `master` est réservée aux versions stables. Proposez vos contributions via une pull request vers `dev`. Les workflows GitHub Actions contrôlent le manifeste et la syntaxe du module, ainsi que les tests lorsqu'ils existent. La promotion d'une version et sa publication restent des opérations distinctes.
 
 [Signaler un problème ou proposer une amélioration](https://github.com/Saurusius/six-crowns-kingmaker-card-game/issues).
 
-Utiliser une version récente de Node.js (22 recommandée) pour les tests locaux.
+Utilisez Node.js 24 pour reproduire l'environnement de test de la CI.
 
 ## Documentation
 
