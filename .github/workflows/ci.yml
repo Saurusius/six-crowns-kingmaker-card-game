@@ -26,6 +26,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
       - name: Check JavaScript syntax
         shell: bash
         run: |
@@ -58,4 +63,4 @@ jobs:
 
       - name: Run card and spell regression tests
         shell: bash
-        run: node --experimental-default-type=module --test tests/*.test.mjs
+        run: node --test tests/*.test.mjs

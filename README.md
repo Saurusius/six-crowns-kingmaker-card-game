@@ -1,42 +1,27 @@
-# Le Jeu des Six Couronnes
+# 👑 Le Jeu des Six Couronnes
 
-> Un jeu de cartes tactique en trois lignes pour Foundry Virtual Tabletop, inspiré des Terres Dérobées.
+**Jeu de cartes tactique sur trois lignes pour Foundry VTT**, inspiré des Terres Dérobées : collection, decks, boosters, solo et arène PvP bêta.
 
-![Version](https://img.shields.io/badge/version-0.15.5-c9a44d)
-![Foundry VTT](https://img.shields.io/badge/Foundry%20VTT-v14-6b4a8a)
-![Licence](https://img.shields.io/badge/licence-MIT-2f855a)
+[![Release](https://img.shields.io/github/v/release/Saurusius/six-crowns-kingmaker-card-game?display_name=tag&style=flat-square)](https://github.com/Saurusius/six-crowns-kingmaker-card-game/releases/latest) ![Foundry VTT](https://img.shields.io/badge/Foundry%20VTT-14-7b2d2d?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-333333?style=flat-square&logo=javascript) ![CSS](https://img.shields.io/badge/CSS-UI-333333?style=flat-square&logo=css3) ![Licence](https://img.shields.io/badge/Licence-MIT-2f855a?style=flat-square)
 
-Le module propose une expérience complète dans Foundry VTT : un hub central illustré, des parties solo contre un adversaire automatisé, une arène PvP synchronisée, une collection personnelle, des boosters, un constructeur de deck, des échanges entre joueurs et des outils d’équilibrage pour le MJ.
+## Installation et mises à jour
 
-## 📦 Installation
+### Depuis Foundry VTT (recommandé)
 
-### Méthode recommandée — depuis Foundry VTT
-
-Dans **Modules complémentaires**, choisissez **Installer un module**, puis collez cette adresse dans le champ **URL du manifeste** :
+1. Dans **Configuration et installation**, ouvrez **Modules complémentaires → Installer un module**.
+2. Collez l'URL du manifeste :
 
 ```text
 https://github.com/Saurusius/six-crowns-kingmaker-card-game/releases/latest/download/module.json
 ```
 
-Foundry téléchargera automatiquement le ZIP correspondant à la dernière version stable publiée. Activez ensuite **Le Jeu des Six Couronnes** dans votre monde.
+3. Installez le module, puis activez **Le Jeu des Six Couronnes** dans votre monde.
 
-Une installation effectuée avec ce manifeste permet également à Foundry de **détecter les futures mises à jour du module**.
+Ce manifeste permet à Foundry de détecter les mises à jour des versions publiées.
 
 ### Installation manuelle
 
-La dernière release est toujours disponible ici :
-
-```text
-https://github.com/Saurusius/six-crowns-kingmaker-card-game/releases/latest
-```
-
-Téléchargez le fichier `six-crowns-kingmaker-card-game-vX.Y.Z.zip`, puis extrayez son contenu dans :
-
-```text
-FoundryVTT/Data/modules/six-crowns-kingmaker-card-game/
-```
-
-Le fichier `module.json` doit se trouver directement dans ce dossier. Relancez ensuite Foundry VTT et activez le module.
+Téléchargez `six-crowns-kingmaker-card-game-vX.Y.Z.zip` depuis la [dernière release](https://github.com/Saurusius/six-crowns-kingmaker-card-game/releases/latest). Extrayez son contenu dans `FoundryVTT/Data/modules/six-crowns-kingmaker-card-game/`, avec `module.json` directement dans ce dossier. Relancez Foundry et activez le module.
 
 ## Démarrage rapide
 
@@ -153,58 +138,45 @@ Une manche est gagnée d’abord au nombre de lignes contrôlées, puis à la Pu
 
 Les règles détaillées sont disponibles dans le module et dans [`documentation/RULES.md`](documentation/RULES.md).
 
-## Version 0.14.8
+## Version actuelle — 0.15.5
 
-Cette version retire la dernière dépendance à une session MJ pour les interactions entre joueurs :
+- Recyclage des doublons de sortilèges événementiels, avec conservation d'au moins un exemplaire de chaque sortilège.
+- Taille des boosters de sortilèges harmonisée sur les différentes tailles d'écran.
+- Les échanges et le PvP restent pair-à-pair ; consultez les limites dans le [guide PvP](documentation/PVP-BETA.md).
 
-- les offres d’échange sont stockées sur les profils des deux participants plutôt que dans un réglage monde ;
-- l’envoi, l’acceptation, le refus et l’annulation passent directement par des messages signés entre joueurs ;
-- la finalisation d’un échange utilise plusieurs étapes et conserve un snapshot local permettant une restauration en cas d’échec ;
-- seuls les profils actuellement connectés sont proposés comme destinataires d’une offre ;
-- le bouton MJ de récupération des échanges bloqués est supprimé ;
-- le PvP élit automatiquement un profil joueur actif comme coordinateur technique ;
-- les decks, actions, résultats et récompenses PvP fonctionnent même lorsqu’aucun MJ n’est connecté ;
-- l’arène indique clairement que la synchronisation est pair-à-pair ;
-- 32 tests automatiques couvrent désormais le module, dont trois régressions dédiées aux interactions sans MJ.
+## Compatibilité et technologies
 
-La version conserve également le correctif 0.14.7 du lancer de pièce ainsi que toutes les améliorations de la 0.14.6 : IA, pioche entre les manches, écran de victoire, Ladder, profil joueur et abandon comptabilisé.
+| Élément | Information |
+| --- | --- |
+| Version publiée | `0.15.5` |
+| Foundry VTT minimum | 14 |
+| Version vérifiée (manifeste) | 14.365 |
+| Langues déclarées | Français |
+| Technologies | JavaScript (ES modules), CSS, JSON, API Foundry VTT |
+| Identifiant du module | `six-crowns-kingmaker-card-game` |
 
-## Compatibilité
-
-- **Foundry VTT minimum :** version 14
-- **Version vérifiée :** 14.365
-- **Langue :** français
-
-## Développement
-
-Prérequis : Node.js 20 ou supérieur.
+## Développement et contribution
 
 ```bash
-npm ci
-npm run check
+git clone https://github.com/Saurusius/six-crowns-kingmaker-card-game.git
+cd six-crowns-kingmaker-card-game
+git switch dev
+node --test tests/*.test.mjs
 ```
 
-La commande contrôle notamment les 170 cartes, les 510 illustrations, la syntaxe JavaScript, la cohérence des versions, les probabilités des boosters et l’intégrité des signatures socket.
+`dev` est la branche de développement ; `master` est réservée aux versions stables. Proposez vos contributions via une pull request vers `dev`. Les workflows GitHub Actions contrôlent le manifeste et la syntaxe du module, ainsi que les tests lorsqu'ils existent. La promotion d'une version et sa publication restent des opérations distinctes.
 
-Préparer l’archive courante :
+[Signaler un problème ou proposer une amélioration](https://github.com/Saurusius/six-crowns-kingmaker-card-game/issues).
 
-```bash
-npm run prepare-release -- 0.14.8
-```
-
-Le ZIP est produit dans `dist/`. Les workflows GitHub vérifient chaque push et publient automatiquement l’archive lors d’un tag `vX.Y.Z`.
+Utilisez Node.js 24 pour reproduire l'environnement de test de la CI.
 
 ## Documentation
 
 - [Règles complètes](documentation/RULES.md)
-- [Guide de la bêta PvP et modèle de confiance](documentation/PVP-BETA.md)
+- [Guide PvP et modèle de confiance](documentation/PVP-BETA.md)
 - [Journal des modifications](CHANGELOG.md)
 - [Archives des releases](documentation/releases/README.md)
-- [Méthode d’équilibrage](CARD_BALANCE.md)
-- [Développement](DEVELOPMENT.md)
-- [Publication d’une release](RELEASING.md)
-- [Guide de contribution](CONTRIBUTING.md)
-- [Documentation des illustrations](documentation/README-INTEGRATION.md)
+- [Intégration des illustrations](documentation/README-INTEGRATION.md)
 - [Sécurité et limites](SECURITY.md)
 
 ## Licence et crédits
